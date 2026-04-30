@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Phone Dispatcher for Miami Plumbers — Never Miss a Job Again</title>
+<meta name="description" content="We build 24/7 AI phone dispatchers for Miami plumbing companies. Professional-grade AI that handles every call. 100% money-back guarantee. Call the live demo now."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#060f24;
+  --navy2:#0b1a38;
+  --navy3:#0e1f40;
+  --gold:#f0a500;
+  --gold2:#ffd166;
+  --gold-glow:rgba(240,165,0,0.14);
+  --red:#e53e3e;
+  --green:#22c55e;
+  --white:#ffffff;
+  --off:#f7f6f2;
+  --border:rgba(255,255,255,0.08);
+  --card:rgba(255,255,255,0.04);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;padding-bottom:76px}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ─── TOPBAR ─── */
+.topbar{background:var(--gold);padding:.55rem 1.25rem;text-align:center}
+.topbar p{font-size:.75rem;font-weight:700;color:var(--navy);letter-spacing:.025em}
+.topbar a{color:var(--navy);text-decoration:none;font-weight:800}
+
+/* ─── NAV ─── */
+nav{
+  background:rgba(6,15,36,0.96);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:.85rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:.6rem}
+.nav-mark{background:var(--gold);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem;flex-shrink:0;box-shadow:0 0 20px var(--gold-glow)}
+.nav-name{font-family:'Syne',sans-serif;font-size:.93rem;color:#fff;font-weight:800;line-height:1.15}
+.nav-name small{display:block;font-family:'Inter',sans-serif;font-size:.52rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);opacity:.75}
+.nav-cta{background:var(--gold);color:var(--navy);font-weight:700;font-size:.78rem;padding:.5rem 1.1rem;border-radius:8px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 12px var(--gold-glow)}
+
+/* ─── HERO ─── */
+.hero{background:var(--navy);padding:3rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 95% 85% at 50% 35%,black 0%,transparent 100%);
+  pointer-events:none;
+}
+.hero-glow{position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(240,165,0,.09) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to bottom,transparent,var(--off));pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+
+/* live tag */
+.live-tag{display:inline-flex;align-items:center;gap:.45rem;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.22);color:var(--gold2);font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.32rem .8rem;border-radius:100px;margin-bottom:1.15rem}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:livepulse 1.4s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.72)}}
+
+/* headline */
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,9.5vw,4.2rem);font-weight:800;color:#fff;line-height:.98;letter-spacing:-.026em;margin-bottom:1.15rem}
+.hero h1 .g{color:var(--gold)}
+.hero h1 .d{color:rgba(255,255,255,.28);font-size:clamp(1.2rem,4.5vw,1.85rem);display:block;margin-top:.3rem;font-weight:700;letter-spacing:-.015em}
+
+/* hero sub */
+.hero-sub{font-size:.92rem;color:rgba(255,255,255,.54);line-height:1.82;margin-bottom:1.75rem;max-width:430px}
+.hero-sub strong{color:rgba(255,255,255,.92);font-weight:600}
+
+/* guarantee banner — ABOVE demo box */
+.hero-guarantee{
+  display:flex;align-items:center;gap:.7rem;
+  background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.2);
+  border-radius:12px;padding:.85rem 1.1rem;
+  margin-bottom:1.15rem;
+}
+.hg-icon{font-size:1.2rem;flex-shrink:0}
+.hg-text{font-size:.78rem;color:rgba(255,255,255,.75);line-height:1.5}
+.hg-text strong{color:var(--green);font-weight:700}
+
+/* loss stat */
+.loss-stat{display:flex;align-items:flex-start;gap:.75rem;background:rgba(229,62,62,.09);border:1px solid rgba(229,62,62,.2);border-radius:13px;padding:.95rem 1.1rem;margin-bottom:1.35rem}
+.loss-icon{font-size:1.2rem;flex-shrink:0;margin-top:.08rem}
+.loss-num{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#fc8181;line-height:1}
+.loss-desc{font-size:.71rem;color:rgba(255,255,255,.42);line-height:1.55;margin-top:.18rem}
+
+/* demo box */
+.demo-box{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.5rem 1.25rem;margin-bottom:1.65rem;position:relative;overflow:hidden}
+.demo-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.demo-eyebrow{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.4rem;margin-bottom:.7rem}
+.demo-num{font-family:'Syne',sans-serif;font-size:1.95rem;font-weight:800;color:#fff;margin-bottom:.28rem;letter-spacing:.02em}
+.demo-hint{font-size:.74rem;color:rgba(255,255,255,.36);line-height:1.62;margin-bottom:1.1rem}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--gold);color:var(--navy);font-weight:700;font-size:1rem;padding:1.05rem 1.5rem;border-radius:12px;text-decoration:none;width:100%;box-shadow:0 4px 28px rgba(240,165,0,.35);letter-spacing:.01em;transition:transform .12s,box-shadow .12s}
+.btn-primary:active{transform:scale(.985);box-shadow:0 2px 14px rgba(240,165,0,.22)}
+.demo-note{font-size:.65rem;color:rgba(255,255,255,.22);text-align:center;margin-top:.5rem}
+
+/* proof pills */
+.pill-row{display:flex;flex-wrap:wrap;gap:.4rem}
+.pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:100px;padding:.3rem .72rem;font-size:.64rem;color:rgba(255,255,255,.48);font-weight:500}
+.pill strong{color:#fff;font-weight:600}
+
+/* ─── TRUST STRIP ─── */
+.trust-strip{background:var(--off);padding:.95rem 1.25rem;display:flex;align-items:center;gap:1.2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.trust-strip::-webkit-scrollbar{display:none}
+.ti{display:flex;align-items:center;gap:.38rem;white-space:nowrap;flex-shrink:0}
+.ti-icon{font-size:.88rem}
+.ti-text{font-size:.67rem;font-weight:700;color:#1a2a4a;text-transform:uppercase;letter-spacing:.07em}
+.tdiv{width:1px;height:16px;background:#d4d0c8;flex-shrink:0}
+
+/* ─── SECTION BASE ─── */
+.sec{padding:3.75rem 1.25rem}
+.sec-light{background:var(--off);color:#111827}
+.sec-dark{background:var(--navy2)}
+.sec-darker{background:var(--navy3)}
+.sec-navy{background:var(--navy)}
+
+.lbl{font-size:.59rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.5rem;display:block;color:var(--gold)}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.72rem,5.8vw,2.35rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:.48rem}
+.sec-light h2{color:#07112b}
+.sec-dark h2,.sec-darker h2,.sec-navy h2{color:#fff}
+.sub{font-size:.875rem;line-height:1.74;margin-bottom:2rem}
+.sec-light .sub{color:#6b7280}
+.sec-dark .sub,.sec-darker .sub,.sec-navy .sub{color:rgba(255,255,255,.44)}
+
+/* ─── PAIN ─── */
+.pain-grid{display:flex;flex-direction:column;gap:.68rem}
+.pain-card{background:#fff;border-radius:16px;padding:1.2rem;border-left:3px solid var(--red);box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.pain-head{display:flex;align-items:flex-start;gap:.62rem;margin-bottom:.45rem}
+.pain-ico{font-size:1.2rem;flex-shrink:0;margin-top:.05rem}
+.pain-title{font-weight:700;font-size:.87rem;color:#07112b;line-height:1.3}
+.pain-body{font-size:.79rem;color:#6b7280;line-height:1.66}
+.pain-cost{display:inline-block;margin-top:.58rem;background:rgba(229,62,62,.07);border:1px solid rgba(229,62,62,.17);color:#c53030;font-size:.65rem;font-weight:700;letter-spacing:.04em;padding:.18rem .52rem;border-radius:100px}
+
+/* ─── VS ─── */
+.vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center}
+.vs-col{border-radius:14px;padding:1.05rem}
+.vs-bad{background:#fff;border:1px solid #fecaca}
+.vs-good{background:var(--navy);border:1px solid rgba(240,165,0,.2)}
+.vs-head{font-size:.59rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.62rem}
+.vs-bad .vs-head{color:#e53e3e}
+.vs-good .vs-head{color:var(--gold)}
+.vs-row{font-size:.71rem;line-height:1.45;margin-bottom:.33rem;display:flex;align-items:flex-start;gap:.3rem}
+.vs-bad .vs-row{color:#6b7280}
+.vs-good .vs-row{color:rgba(255,255,255,.72)}
+.vs-mid{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;color:#07112b;text-align:center}
+
+/* ─── PHONE CONVO ─── */
+.phone-frame{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;max-width:400px;margin:0 auto}
+.phone-top{background:var(--navy);padding:.72rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.phone-name{font-size:.73rem;font-weight:700;color:#fff}
+.phone-sub{font-size:.58rem;color:rgba(255,255,255,.36)}
+.phone-badge{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.28);color:var(--green);font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.16rem .42rem;border-radius:100px}
+.msgs{padding:.95rem;display:flex;flex-direction:column;gap:.52rem}
+.msg{display:flex;flex-direction:column;max-width:88%}
+.msg.ai{align-items:flex-end;align-self:flex-end}
+.msg.cu{align-items:flex-start}
+.msg-who{font-size:.55rem;color:rgba(255,255,255,.26);padding:0 .28rem;margin-bottom:.08rem}
+.bubble{padding:.62rem .82rem;border-radius:14px;font-size:.77rem;line-height:1.56}
+.ai .bubble{background:var(--gold);color:var(--navy);font-weight:500;border-bottom-right-radius:3px}
+.cu .bubble{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-bottom-left-radius:3px}
+.convo-foot{background:rgba(34,197,94,.07);border-top:1px solid rgba(34,197,94,.13);padding:.68rem 1rem;display:flex;align-items:center;gap:.48rem}
+.cf-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:livepulse 1.2s infinite;flex-shrink:0}
+.cf-txt{font-size:.66rem;color:var(--green);font-weight:600}
+.convo-caption{text-align:center;font-size:.68rem;color:rgba(255,255,255,.26);margin-top:.82rem;font-style:italic}
+
+/* ─── FLOW ─── */
+.flow-list{display:flex;flex-direction:column;gap:.48rem}
+.flow-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.flow-head{display:flex;align-items:flex-start;gap:.82rem;padding:1.05rem 1.2rem}
+.flow-n{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:rgba(240,165,0,.18);line-height:1;flex-shrink:0;width:1.9rem}
+.flow-ico{font-size:1rem;flex-shrink:0;margin-top:.28rem}
+.flow-body{flex:1}
+.flow-title{font-weight:700;font-size:.87rem;color:#fff;margin-bottom:.2rem}
+.flow-desc{font-size:.77rem;color:rgba(255,255,255,.41);line-height:1.62}
+.flow-chips{display:flex;flex-wrap:wrap;gap:.32rem;padding:.6rem 1.2rem .8rem 3.9rem}
+.chip{background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.17);color:var(--gold2);font-size:.6rem;font-weight:600;letter-spacing:.04em;padding:.16rem .48rem;border-radius:100px}
+.chip.g{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.17);color:var(--green)}
+
+/* ─── ROI ─── */
+.roi-table{background:var(--navy2);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:.95rem}
+.roi-row{display:flex;justify-content:space-between;align-items:center;padding:.82rem 1.2rem;border-bottom:1px solid var(--border)}
+.roi-row:last-child{border-bottom:none}
+.roi-l{font-size:.79rem;color:rgba(255,255,255,.46)}
+.roi-v{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:#fff}
+.roi-v.r{color:#fc8181}.roi-v.gr{color:var(--green)}
+.roi-result{background:linear-gradient(135deg,rgba(240,165,0,.1),rgba(240,165,0,.04));border:1px solid rgba(240,165,0,.2);border-radius:16px;padding:1.5rem;text-align:center}
+.roi-big{font-family:'Syne',sans-serif;font-size:2.7rem;font-weight:800;color:var(--gold);line-height:1}
+.roi-big-sub{font-size:.74rem;color:rgba(255,255,255,.4);margin-top:.38rem;line-height:1.55}
+.roi-note{font-size:.65rem;color:rgba(255,255,255,.2);text-align:center;margin-top:.7rem;font-style:italic}
+
+/* ─── OBJECTIONS ─── */
+.obj-list{display:flex;flex-direction:column;gap:.52rem}
+.obj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.05rem 1.2rem}
+.obj-q{display:flex;align-items:flex-start;gap:.42rem;font-weight:700;font-size:.85rem;color:#fff;margin-bottom:.38rem}
+.obj-mark{color:var(--gold);font-size:1.1rem;font-style:italic;flex-shrink:0;line-height:1;margin-top:-.04rem}
+.obj-a{font-size:.79rem;color:rgba(255,255,255,.44);line-height:1.66}
+
+/* ─── PRICING ─── */
+.price-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 50px rgba(0,0,0,.13);border:2px solid var(--gold)}
+.price-top{background:var(--navy);padding:1.7rem 1.5rem}
+.price-eyebrow{display:inline-flex;align-items:center;gap:.3rem;background:var(--gold);color:var(--navy);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.24rem .68rem;border-radius:100px;margin-bottom:.85rem}
+.price-name{font-family:'Syne',sans-serif;font-size:1.28rem;font-weight:800;color:#fff;margin-bottom:.28rem}
+.price-tag{font-size:.77rem;color:rgba(255,255,255,.36)}
+.price-body{padding:1.5rem}
+.price-amount{text-align:center;padding-bottom:1.4rem;margin-bottom:1.4rem;border-bottom:1px solid #f0ede6}
+.price-setup{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:#07112b;line-height:1}
+.price-setup sup{font-size:1.2rem;font-weight:700;vertical-align:top;margin-top:.33rem}
+.price-setup sub{font-size:.84rem;font-weight:600;color:#9ca3af}
+.price-mo{font-size:.84rem;color:#6b7280;margin-top:.28rem}
+.price-mo strong{color:#07112b;font-weight:700}
+.incl-lbl{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:.82rem}
+.pitem{display:flex;align-items:flex-start;gap:.48rem;font-size:.81rem;color:#111827;margin-bottom:.52rem;line-height:1.42}
+.pitem::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:.05rem}
+.price-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--gold);color:var(--navy);font-weight:700;font-size:1rem;padding:1.1rem;border-radius:12px;text-decoration:none;box-shadow:0 4px 22px rgba(240,165,0,.32);width:100%;margin-top:1.2rem}
+
+/* guarantee box — in pricing, prominent */
+.guar-box{
+  background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(34,197,94,.04));
+  border:1px solid rgba(34,197,94,.22);
+  border-radius:14px;padding:1.1rem;margin-top:1rem;
+}
+.guar-top{display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.guar-icon{font-size:1.2rem;flex-shrink:0}
+.guar-title{font-weight:700;font-size:.9rem;color:#14532d}
+.guar-body{font-size:.76rem;color:#166534;line-height:1.58}
+
+/* ─── DEMO FINAL CTA ─── */
+.demo-final{background:var(--navy2);border:1px solid rgba(240,165,0,.2);border-radius:22px;padding:2.25rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.demo-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 100%,rgba(240,165,0,.06) 0%,transparent 70%);pointer-events:none}
+.df-inner{position:relative;z-index:1}
+.df-ring{width:70px;height:70px;background:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:1.55rem;margin:0 auto 1.2rem;box-shadow:0 0 0 12px rgba(240,165,0,.1),0 0 0 24px rgba(240,165,0,.05)}
+.df-num{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;color:var(--gold);margin-bottom:.2rem}
+.df-lbl{font-size:.65rem;color:rgba(255,255,255,.32);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.45rem}
+.df-body{font-size:.86rem;color:rgba(255,255,255,.48);line-height:1.74;margin-bottom:1.45rem;max-width:340px;margin-left:auto;margin-right:auto}
+
+/* ─── FOOTER ─── */
+footer{background:var(--navy);border-top:1px solid var(--border);padding:1.9rem 1.25rem;text-align:center}
+.foot-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:.22rem}
+.foot-sub{font-size:.65rem;color:rgba(255,255,255,.26);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.foot-link{color:rgba(255,255,255,.38);font-size:.76rem;text-decoration:none}
+.foot-copy{font-size:.58rem;color:rgba(255,255,255,.15);margin-top:.7rem}
+
+/* ─── STICKY BAR ─── */
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(6,15,36,.97);backdrop-filter:blur(20px);border-top:1px solid rgba(240,165,0,.26);padding:.62rem 1.1rem;display:flex;gap:.52rem}
+.s-call{flex:1;background:var(--gold);color:var(--navy);font-weight:700;font-size:.84rem;border-radius:10px;padding:.8rem .5rem;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.32rem;box-shadow:0 2px 16px rgba(240,165,0,.28)}
+.s-price{flex:.7;background:var(--card);color:rgba(255,255,255,.68);font-weight:600;font-size:.8rem;border-radius:10px;border:1px solid var(--border);padding:.8rem .5rem;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.28rem}
+
+/* ─── UTILS ─── */
+.w100{width:100%}
+.center{text-align:center}
+.mt-xs{margin-top:.6rem}
+.link-gold{color:var(--gold);font-weight:700;font-size:.8rem;text-decoration:none}
+
+@media(min-width:580px){
+  .pain-grid{display:grid;grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ TOPBAR ═══════════════════════ -->
+<div class="topbar">
+  <p>🎙️ Live Demo — Call right now and hear the AI in action: <a href="tel:+17869667206">(786) 966-7206</a> · Available 24/7</p>
+</div>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">🤖</div>
+    <div class="nav-name">Miami AI Dispatch<small>For Plumbing Companies</small></div>
+  </div>
+  <a href="tel:+17869667206" class="nav-cta">📞 Hear the Demo</a>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+
+    <div class="live-tag"><div class="live-dot"></div>Built Exclusively for Miami Plumbers</div>
+
+    <!-- HEADLINE — problem-first, solution-implied -->
+    <h1>
+      Stop Missing Calls.<br/>
+      Stop Losing <span class="g">Jobs.</span>
+      <span class="d">We built the AI that fixes it.</span>
+    </h1>
+
+    <!-- HERO SUB — benefits, no "undetectable" framing -->
+    <p class="hero-sub">
+      We deploy a <strong>professional-grade AI dispatcher</strong> that answers every call to your plumbing business — 24 hours a day, 7 days a week, 365 days a year.
+      <br/><br/>
+      It handles every situation with <strong>natural, confident conversation</strong> — emergencies, bookings, pricing questions, Spanish calls. Fully done for you. Live in 3 days.
+      <br/><br/>
+      <strong>You just show up and do the work. The AI handles everything else.</strong>
+    </p>
+
+    <!-- GUARANTEE — above the fold, prominent -->
+    <div class="hero-guarantee">
+      <div class="hg-icon">🛡️</div>
+      <div class="hg-text"><strong>100% Money-Back Guarantee</strong> — Not satisfied within 30 days? We refund your full $997 setup fee. No questions. No runaround. Zero risk to you.</div>
+    </div>
+
+    <!-- LOSS STAT — supporting evidence -->
+    <div class="loss-stat">
+      <div class="loss-icon">📉</div>
+      <div>
+        <div class="loss-num">$46,800 lost per year</div>
+        <div class="loss-desc">Average revenue a Miami plumber loses missing just 5 calls a week at $300 a job. Every unanswered call is a job your competitor picks up instead.</div>
+      </div>
+    </div>
+
+    <!-- DEMO BOX — single CTA -->
+    <div class="demo-box">
+      <div class="demo-eyebrow"><div class="live-dot"></div>Call the live AI right now — free, no pressure</div>
+      <div class="demo-num">(786) 966-7206</div>
+      <div class="demo-hint">Call this number. The AI picks up in under 3 rings. Try speaking Spanish. Report a fake emergency. Ask for pricing. Hear exactly how professional-grade AI handles your customers — before you spend a dollar.</div>
+      <a href="tel:+17869667206" class="btn-primary">📞 Call the Live Demo Now</a>
+      <div class="demo-note">No sales pitch. No pressure. Just the AI, live. Takes 2 minutes.</div>
+    </div>
+
+    <!-- PROOF PILLS -->
+    <div class="pill-row">
+      <div class="pill"><strong>24/7</strong> Never misses a call</div>
+      <div class="pill"><strong>EN/ES</strong> Fully bilingual</div>
+      <div class="pill">Live in <strong>3 days</strong></div>
+      <div class="pill"><strong>0</strong> Voicemails ever</div>
+      <div class="pill"><strong>100%</strong> Money-back guarantee</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ TRUST STRIP ═══════════════════════ -->
+<div class="trust-strip">
+  <div class="ti"><div class="ti-icon">🛡️</div><div class="ti-text">100% Guarantee</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">🤖</div><div class="ti-text">Professional AI</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">🌙</div><div class="ti-text">24/7 · 365 Days</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">🇪🇸</div><div class="ti-text">Bilingual EN/ES</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">⚡</div><div class="ti-text">Emergency Dispatch</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">📅</div><div class="ti-text">Auto Booking</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">📱</div><div class="ti-text">Confirmation Texts</div></div>
+  <div class="tdiv"></div>
+  <div class="ti"><div class="ti-icon">⚙️</div><div class="ti-text">Done For You</div></div>
+</div>
+
+<!-- ═══════════════════════ PAIN ═══════════════════════ -->
+<section class="sec sec-light">
+  <span class="lbl" style="color:#e53e3e">The Real Problem</span>
+  <h2>Your Phone Is Costing You More Than You Think</h2>
+  <p class="sub">Every one of these is happening to Miami plumbers right now — probably you included.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">📵</div><div class="pain-title">Calls going to voicemail after hours</div></div>
+      <div class="pain-body">70% of plumbing emergencies happen nights and weekends. When your phone goes to voicemail, the customer immediately calls the next plumber on Google. You never even know you lost them.</div>
+      <div class="pain-cost">$300–$800 gone per missed call</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">🌊</div><div class="pain-title">Emergency chaos — no real dispatch system</div></div>
+      <div class="pain-body">Burst pipe at 2am. You blast WhatsApp. Nobody responds for 10 minutes. Customer gives up and calls someone else. Your highest-margin jobs are the ones you lose first.</div>
+      <div class="pain-cost">Emergency jobs = your best margin, most lost</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">🇪🇸</div><div class="pain-title">Losing every Spanish-speaking caller</div></div>
+      <div class="pain-body">Miami is 70% Hispanic. Hialeah, Doral, Westchester, Kendall — if you can't handle a call confidently in Spanish, that customer hangs up immediately and calls someone who can.</div>
+      <div class="pain-cost">Half your market, completely unreached</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">📅</div><div class="pain-title">Booking jobs by text and memory</div></div>
+      <div class="pain-body">Jobs booked verbally with no confirmation sent, no calendar entry, no reminder. Customer forgets. Plumber shows up to an empty house. Everyone's time wasted — nobody gets paid.</div>
+      <div class="pain-cost">1 no-show per week = $15,000+ lost per year</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">👩</div><div class="pain-title">Your family running the phones all day</div></div>
+      <div class="pain-body">Answering calls, playing phone tag, texting the crew, forgetting follow-ups — someone in your life spends 2–3 hours every day doing work a machine should handle for free.</div>
+      <div class="pain-cost">Their time is worth far more than this</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-head"><div class="pain-ico">🔁</div><div class="pain-title">Zero follow-up on leads that didn't book</div></div>
+      <div class="pain-body">Someone called, got a price, said "let me think about it." You never followed up. They hired your competitor. That was a $400 drain job you didn't even fight for.</div>
+      <div class="pain-cost">60% convert with just one follow-up text</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BEFORE / AFTER ═══════════════════════ -->
+<section class="sec sec-darker">
+  <span class="lbl">The Difference</span>
+  <h2>Before vs. After</h2>
+  <p class="sub">Here's exactly what changes the day the AI goes live on your line.</p>
+
+  <div class="vs-grid">
+    <div class="vs-col vs-bad">
+      <div class="vs-head">❌ Without Us</div>
+      <div class="vs-row">📵 Voicemail after 5pm</div>
+      <div class="vs-row">🤷 Emergency jobs lost to faster rivals</div>
+      <div class="vs-row">🔇 Spanish callers hang up</div>
+      <div class="vs-row">📋 Jobs booked by memory</div>
+      <div class="vs-row">😬 No confirmations or reminders</div>
+      <div class="vs-row">💸 Cold leads disappear forever</div>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col vs-good">
+      <div class="vs-head">✅ With Us</div>
+      <div class="vs-row">🤖 Every call answered, always</div>
+      <div class="vs-row">🚨 Emergency blasted, first YES wins</div>
+      <div class="vs-row">🇪🇸 Fluent EN/ES, auto-detected</div>
+      <div class="vs-row">📅 Booked to calendar on the call</div>
+      <div class="vs-row">📱 Instant text + day-before reminder</div>
+      <div class="vs-row">🔁 Auto follow-up texts recover leads</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ LIVE CONVERSATION ═══════════════════════ -->
+<section class="sec sec-navy">
+  <span class="lbl">Hear It in Action</span>
+  <h2>This Is What Your Customers Experience</h2>
+  <p class="sub">A real conversation with your AI dispatcher. Happens automatically on every call — day or night, no human involved at any step.</p>
+
+  <div class="phone-frame">
+    <div class="phone-top">
+      <div>
+        <div class="phone-name">Incoming Call · Miami Customer</div>
+        <div class="phone-sub">Your Plumbing Line · 2:47 AM</div>
+      </div>
+      <div class="phone-badge">LIVE AI</div>
+    </div>
+
+    <div class="msgs">
+      <div class="msg ai">
+        <div class="msg-who">AI Dispatcher</div>
+        <div class="bubble">Thank you for calling Rodriguez Plumbing, this is Miguel — who am I speaking with?</div>
+      </div>
+      <div class="msg cu">
+        <div class="msg-who">Customer · 2:47 AM</div>
+        <div class="bubble">Hi, it's Carlos. I have water coming through my ceiling — it's really bad.</div>
+      </div>
+      <div class="msg ai">
+        <div class="bubble">Okay Carlos, I'm treating this as an emergency. Are you and your family safe right now?</div>
+      </div>
+      <div class="msg cu">
+        <div class="bubble">Yes we're safe but the water is getting worse fast.</div>
+      </div>
+      <div class="msg ai">
+        <div class="bubble">Good. Find your water shut-off valve and turn it off now — that stops the damage while I get someone to you. What's your full address with zip code?</div>
+      </div>
+      <div class="msg cu">
+        <div class="bubble">8421 SW 24th Street, Miami, 33155.</div>
+      </div>
+      <div class="msg ai">
+        <div class="bubble">Got it. I'm alerting our on-call plumbers right now — someone will call you back within 5 to 10 minutes to confirm they're on the way. Emergency jobs run $200 to $500, technician confirms the exact quote on-site. Keep your phone close, Carlos. 🚨</div>
+      </div>
+    </div>
+
+    <div class="convo-foot">
+      <div class="cf-dot"></div>
+      <div class="cf-txt">Emergency SMS blast sent to full crew · 42 seconds after call started</div>
+    </div>
+  </div>
+
+  <p class="convo-caption">This entire conversation was handled by AI. No human. No hold music. No voicemail. Completely automatic.</p>
+  <p class="center mt-xs"><a href="tel:+17869667206" class="link-gold">📞 Call (786) 966-7206 and experience it yourself →</a></p>
+</section>
+
+<!-- ═══════════════════════ EXACT FLOW ═══════════════════════ -->
+<section class="sec sec-dark">
+  <span class="lbl">Exact System Flow</span>
+  <h2>What Happens on Every Single Call</h2>
+  <p class="sub">The full system running automatically — nothing for you to manage at any step.</p>
+
+  <div class="flow-list">
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">1</div>
+        <div class="flow-ico">📞</div>
+        <div class="flow-body">
+          <div class="flow-title">AI Answers in Under 3 Rings — Any Time of Day or Night</div>
+          <div class="flow-desc">2am on Christmas. The AI answers. Customer speaks Spanish? It switches automatically. No hold music. No "press 1 for English." A professional, natural conversation starts immediately — every single time.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">🌙 24/7/365</div>
+        <div class="chip">🇪🇸 Auto bilingual</div>
+        <div class="chip g">✓ Zero voicemails — ever</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">2</div>
+        <div class="flow-ico">🔍</div>
+        <div class="flow-body">
+          <div class="flow-title">Diagnoses the Problem and Assesses Urgency</div>
+          <div class="flow-desc">The AI asks the right questions — what's happening, how urgent, how long. It identifies emergency vs. schedulable, gives a realistic price range, and captures name, phone, and address. Every detail, every time, nothing missed.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">📋 Full lead captured</div>
+        <div class="chip">💬 Price ranges given</div>
+        <div class="chip g">✓ No details fall through the cracks</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">3A</div>
+        <div class="flow-ico">🚨</div>
+        <div class="flow-body">
+          <div class="flow-title">Emergency → Entire Crew Blasted Simultaneously</div>
+          <div class="flow-desc">Burst pipe detected. Every plumber on your team gets texted at the same moment: "🚨 EMERGENCY — Carlos at 123 Main St. Reply YES to claim." First YES gets the job — locked automatically. All others are notified it's taken. Customer gets a text that someone is on the way.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">⚡ Dispatch in under 60 seconds</div>
+        <div class="chip">🔒 First YES wins, locked</div>
+        <div class="chip g">✓ No double dispatch or missed jobs</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">3B</div>
+        <div class="flow-ico">📅</div>
+        <div class="flow-body">
+          <div class="flow-title">Non-Emergency → Appointment Booked Right on the Call</div>
+          <div class="flow-desc">AI checks your real-time calendar and books the appointment during the conversation. Customer picks a time. It's locked. They hang up with a confirmed slot — no phone tag, no "I'll have someone call you back," no dropped balls.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">📆 Google Calendar sync</div>
+        <div class="chip">🚫 No double bookings</div>
+        <div class="chip g">✓ Confirmed on the call</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">4</div>
+        <div class="flow-ico">📱</div>
+        <div class="flow-body">
+          <div class="flow-title">Instant Confirmations to Customer and Assigned Plumber</div>
+          <div class="flow-desc">Job booked → customer gets a text with full details. Assigned plumber gets the job info. A reminder fires the day before. Nobody forgets. Nobody no-shows. No one has to remember anything or make any extra calls.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">✉️ Both parties notified instantly</div>
+        <div class="chip">🔔 Day-before reminder auto-sent</div>
+        <div class="chip g">✓ No-show rate drops dramatically</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-head">
+        <div class="flow-n">5</div>
+        <div class="flow-ico">🔁</div>
+        <div class="flow-body">
+          <div class="flow-title">Leads That Didn't Book Get Followed Up Automatically</div>
+          <div class="flow-desc">Got a price, said "let me think about it." Two hours later they get a personalized text: "Hi Carlos, still need that drain cleaned? We have openings tomorrow." Then again next morning. 60% of unbooked leads convert with one follow-up. Your competitors aren't doing this.</div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <div class="chip">⏰ Auto 2-hour follow-up</div>
+        <div class="chip">📊 60% lead conversion rate</div>
+        <div class="chip g">✓ Money you'd have left on the table</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ ROI ═══════════════════════ -->
+<section class="sec sec-darker">
+  <span class="lbl">The Math</span>
+  <h2>Does This Pay For Itself?</h2>
+  <p class="sub">Conservative numbers for an average Miami plumbing company. Run the numbers yourself.</p>
+
+  <div class="roi-table">
+    <div class="roi-row"><div class="roi-l">Missed calls per week (conservative)</div><div class="roi-v r">5 calls</div></div>
+    <div class="roi-row"><div class="roi-l">Average job value in Miami</div><div class="roi-v">$350</div></div>
+    <div class="roi-row"><div class="roi-l">Revenue lost per week</div><div class="roi-v r">−$1,750</div></div>
+    <div class="roi-row"><div class="roi-l">Revenue lost per month</div><div class="roi-v r">−$7,000</div></div>
+    <div class="roi-row"><div class="roi-l">Cost of our system per month</div><div class="roi-v">$597/mo</div></div>
+    <div class="roi-row"><div class="roi-l">Net revenue recovered per month</div><div class="roi-v gr">+$6,403</div></div>
+  </div>
+
+  <div class="roi-result">
+    <div class="roi-big">$76,800+</div>
+    <div class="roi-big-sub">Additional annual revenue from capturing just 5 missed calls a week.<br/>Emergency jobs average $400–$800. Most plumbers miss far more than 5.</div>
+  </div>
+  <div class="roi-note">One emergency job typically covers an entire month of service. The math isn't close.</div>
+</section>
+
+<!-- ═══════════════════════ OBJECTIONS — before pricing ═══════════════════════ -->
+<section class="sec sec-dark">
+  <span class="lbl">Real Talk</span>
+  <h2>Every Question You're Thinking Right Now</h2>
+  <p class="sub">Honest answers. No spin. No pressure.</p>
+
+  <div class="obj-list">
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>Will this sound professional enough for my customers?</div>
+      <div class="obj-a">Call (786) 966-7206 right now and hear it for yourself. The AI is built on professional-grade conversational technology that handles every scenario with confidence — emergencies, pricing questions, Spanish, difficult callers. The demo is your proof. You don't have to take our word for it.</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>What if it says something wrong or gives a bad price?</div>
+      <div class="obj-a">The AI only gives price ranges — never exact quotes — and always says "our technician confirms the final price on-site." It's trained specifically on your services, your coverage area, your pricing. Every call is recorded and transcribed so you have full visibility into every conversation. We fine-tune it continuously.</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>I'm not tech-savvy. Can I actually manage this?</div>
+      <div class="obj-a">You don't touch anything technical. Ever. We build the entire system from scratch and hand it to you working perfectly in 3 business days. Your only job is to reply YES when an emergency is dispatched to you and show up for the work. We handle every technical aspect — setup, maintenance, updates — permanently included.</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>$997 is real money. What if it doesn't work for me?</div>
+      <div class="obj-a">That's exactly why we offer the 100% money-back guarantee. If you're not completely satisfied within 30 days, we refund your full $997 setup fee — no questions, no runaround. You're also protected by the demo call: you get to experience the AI in full before you spend a dollar. We're not asking you to take a leap of faith.</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>What if I want to cancel?</div>
+      <div class="obj-a">Cancel anytime with 30 days notice. No cancellation fees, no penalties, no locked-in contracts. We keep your business because the system consistently delivers ROI — not because you're trapped. You're always in control.</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q"><span class="obj-mark">"</span>I have a team of multiple plumbers — does this scale?</div>
+      <div class="obj-a">The system is built for teams. The emergency SMS blast goes to however many plumbers you have simultaneously. Calendars, confirmations, and dispatch all scale with your crew size at no extra cost. During setup, we configure it specifically around how your operation works.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ PRICING — after objections ═══════════════════════ -->
+<section class="sec sec-light" id="pricing">
+  <span class="lbl" style="color:var(--gold)">Simple Pricing</span>
+  <h2>One Price. Everything Included. No Surprises.</h2>
+  <p class="sub">No hidden fees. No long contracts. No technical work required from you — we build it, you use it.</p>
+
+  <div class="price-card">
+    <div class="price-top">
+      <div class="price-eyebrow">⭐ Full AI Dispatch System</div>
+      <div class="price-name">Done-For-You AI Calling Agent</div>
+      <div class="price-tag">Everything you need to never miss a call — or a job — again</div>
+    </div>
+
+    <div class="price-body">
+      <div class="price-amount">
+        <div class="price-setup"><sup>$</sup>997<sub> one-time setup</sub></div>
+        <div class="price-mo">then <strong>$597/month</strong> — cancel anytime with 30 days notice</div>
+      </div>
+
+      <div class="incl-lbl">Everything included in your system:</div>
+      <div class="pitem">Professional-grade AI dispatcher — natural, confident conversations in EN &amp; ES</div>
+      <div class="pitem">Handles every situation: emergencies, bookings, pricing questions, difficult calls</div>
+      <div class="pitem">Emergency SMS blast with automatic job claiming — first YES wins, auto-locked</div>
+      <div class="pitem">Real-time appointment booking synced to your Google Calendar</div>
+      <div class="pitem">Instant confirmation texts sent to customers and the assigned plumber</div>
+      <div class="pitem">Day-before appointment reminders — no-show rate drops dramatically</div>
+      <div class="pitem">Automated follow-up texts for leads that didn't book on the first call</div>
+      <div class="pitem">Dedicated Miami phone number for your business</div>
+      <div class="pitem">Every call recorded and transcribed — full visibility into every interaction</div>
+      <div class="pitem">Custom voice, name, and personality built around your specific brand</div>
+      <div class="pitem">Complete done-for-you setup — live and running in 3 business days</div>
+      <div class="pitem">Ongoing support, updates, and improvements — included forever</div>
+
+      <a href="tel:+17869667206" class="price-cta">📞 Call to Get Started — (786) 966-7206</a>
+
+      <!-- GUARANTEE — prominent, in pricing -->
+      <div class="guar-box">
+        <div class="guar-top">
+          <div class="guar-icon">🛡️</div>
+          <div class="guar-title">100% Money-Back Guarantee</div>
+        </div>
+        <div class="guar-body">
+          If you're not completely satisfied with the system within your first 30 days, we will refund your full $997 setup fee — 100%, no questions asked, no runaround, no conditions. We stand behind what we build. You take zero risk.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FINAL DEMO CTA ═══════════════════════ -->
+<section class="sec sec-navy">
+  <div class="demo-final">
+    <div class="df-inner">
+      <div class="df-ring">🎙️</div>
+      <h2 style="color:#fff;margin-bottom:.45rem">The Easiest Next Step</h2>
+      <p class="df-body">Don't take our word for it. Call the number below and have a full conversation with the AI yourself. Ask about pricing. Report a fake emergency. Switch to Spanish mid-sentence. Hear the quality of the system that will be answering for your business — before you spend a single dollar.</p>
+      <div class="df-num">(786) 966-7206</div>
+      <div class="df-lbl">Live AI Demo · Available Right Now · English &amp; Spanish</div>
+      <a href="tel:+17869667206" class="btn-primary w100" style="max-width:340px;margin:0 auto;display:flex">📞 Call the Live Demo Now</a>
+      <p style="margin-top:.8rem;font-size:.68rem;color:rgba(255,255,255,.2)">Or text "DEMO" to (786) 966-7206 for more information</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-name">Miami AI Dispatch</div>
+  <div class="foot-sub">AI Calling Agents for Miami Plumbers</div>
+  <a href="tel:+17869667206" class="foot-link">(786) 966-7206</a>
+  <div class="foot-copy">© 2025 Miami AI Dispatch. All rights reserved.</div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky">
+  <a href="tel:+17869667206" class="s-call">📞 Call the Live Demo</a>
+  <a href="#pricing" class="s-price">💰 See Pricing</a>
+</div>
+
+</body>
+</html>
